@@ -697,3 +697,126 @@
 .br-shape-3 { width: 18px; height: 8px; border-radius: 4px; }
 .br-shape-4 { width: 8px; height: 18px; border-radius: 4px; }
 .br-shape-5 { border-radius: 1px; border-width: 2px; border-color: #FFFFFF; }
+
+/* =====================================================================================
+   LOOK v2 (typography, top-centre alert pill, objective card). Later rules win on purpose.
+   One display face (Lilita One) everywhere; sentence case; no faux bold; no '//' decoration.
+   ===================================================================================== */
+.br-root { -unity-font: url("project://database/Assets/ThirdParty/Fonts/LilitaOne/LilitaOne-Regular.ttf"); }
+.br-root Label, .br-root Button, .br-root Toggle, .br-root Slider { -unity-font-style: normal; letter-spacing: 0.5px; }
+
+.br-caption { font-size: 15px; letter-spacing: 1px; color: #9FC3D4; }
+.br-title { font-size: 48px; letter-spacing: 1px; }
+
+/* ---- top-centre alert pill ---- */
+.br-alert {
+    top: 20px;
+    width: 520px;
+    padding: 10px 18px 12px 18px;
+    border-radius: 10px;
+    border-width: 1px;
+    border-color: rgba(255, 255, 255, 0.12);
+    background-color: rgba(8, 18, 28, 0.92);
+    transition-property: scale;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-out-back;
+}
+.br-alert--bump { scale: 1.08 1.08; }
+.br-alert__row { flex-direction: row; align-items: center; width: 100%; }
+.br-alert__icon {
+    width: 26px; height: 26px; margin-right: 12px;
+    border-width: 3px; border-radius: 13px; border-color: #40F2FF;
+    font-size: 18px; color: #40F2FF; -unity-text-align: middle-center;
+    transition-property: scale; transition-duration: 0.5s; transition-timing-function: ease-in-out;
+}
+.br-alert__icon--pulse { scale: 1.15 1.15; }
+.br-alert__stage { flex-grow: 1; font-size: 28px; color: #40F2FF; letter-spacing: 0.5px; -unity-text-outline-width: 0; }
+.br-alert__percent { min-width: 64px; font-size: 28px; color: #FFFFFF; -unity-text-align: middle-right; }
+.br-alert__track {
+    height: 14px; margin-top: 8px; border-radius: 7px;
+    background-color: rgba(255, 255, 255, 0.14);
+}
+.br-alert__fill { transition-property: width; transition-duration: 0.25s; transition-timing-function: ease-out; background-color: #40F2FF; }
+.br-alert__tick { position: absolute; top: 0; bottom: 0; width: 2px; background-color: rgba(8, 18, 28, 0.9); }
+.br-alert__detail { margin-top: 8px; min-height: 24px; font-size: 18px; color: #DFF7FF; white-space: normal; -unity-font-style: normal; }
+.br-alert--stage0 .br-alert__stage, .br-alert--stage0 .br-alert__icon { color: #40F2FF; border-color: #40F2FF; }
+.br-alert--stage1 .br-alert__stage, .br-alert--stage1 .br-alert__icon { color: #FFD24A; border-color: #FFD24A; }
+.br-alert--stage2 .br-alert__stage, .br-alert--stage2 .br-alert__icon { color: #FF9A3D; border-color: #FF9A3D; }
+.br-alert--stage3 .br-alert__stage, .br-alert--stage3 .br-alert__icon { color: #FF4057; border-color: #FF4057; }
+.br-alert--stage4 .br-alert__stage, .br-alert--stage4 .br-alert__icon { color: #FF5C73; border-color: #FF5C73; }
+.br-alert--stage0 .br-alert__fill { background-color: #40F2FF; }
+
+/* ---- objective-complete card (below the pill) ---- */
+.br-banner {
+    left: 50%; right: auto; top: 140px; translate: -50% 0;
+    flex-direction: row; align-items: center;
+    max-width: 640px; padding: 12px 24px 12px 16px; border-radius: 10px;
+    background-color: rgba(8, 18, 28, 0.94);
+    font-size: 20px; letter-spacing: 0; -unity-text-outline-width: 0;
+}
+.br-banner__check {
+    width: 32px; height: 32px; margin-right: 14px; border-radius: 16px;
+    background-color: #7CFFB2; color: #06141C; font-size: 20px; -unity-text-align: middle-center;
+}
+.br-banner__title { font-size: 26px; color: #7CFFB2; }
+.br-banner__sub { font-size: 20px; color: #DFF7FF; white-space: normal; }
+
+/* ---- objective panel (bottom-left) ---- */
+.br-objective { width: 420px; }
+.br-objective__title { font-size: 26px; letter-spacing: 0.5px; }
+.br-objective__hint { font-size: 17px; color: #CDEAF5; }
+
+/* ---- text sizes: nothing below 14px ---- */
+.br-key { font-size: 14px; }
+.br-chip { font-size: 14px; }
+.br-slot__name { font-size: 16px; letter-spacing: 0.5px; }
+.br-guide__text { font-size: 24px; }
+.br-prompt { font-size: 18px; letter-spacing: 0.5px; }
+.br-menu__tagline { font-size: 24px; letter-spacing: 0; }
+.br-button.unity-button { font-size: 20px; letter-spacing: 0.5px; }
+
+/* ---- level-complete card (bug report) ---- */
+.br-complete {
+    width: 760px; padding: 36px 48px 32px 48px; border-radius: 14px;
+    background-color: rgba(10, 22, 32, 0.97);
+    border-width: 2px; border-color: rgba(124, 255, 178, 0.55);
+}
+.br-complete__eyebrow { font-size: 16px; letter-spacing: 3px; color: #9FC3D4; -unity-text-align: middle-left; }
+.br-complete__title { margin-top: 4px; font-size: 56px; letter-spacing: 1px; color: #FFFFFF; }
+.br-complete__subtitle { font-size: 28px; color: #7CFFB2; margin-bottom: 14px; }
+.br-complete__stars { flex-direction: row; justify-content: center; margin: 6px 0 4px 0; height: 84px; }
+.br-complete__starcount { font-size: 20px; color: #FFD34D; -unity-text-align: middle-center; margin-bottom: 14px; }
+
+.br-star { width: 72px; height: 72px; margin: 0 10px; scale: 0.7 0.7; opacity: 1;
+    transition-property: scale, opacity, rotate; transition-duration: 0.3s; transition-timing-function: ease-out-back; }
+.br-star__a, .br-star__b { position: absolute; left: 12px; top: 12px; width: 48px; height: 48px; border-radius: 4px; background-color: #2A3B47; }
+.br-star__b { rotate: 45deg; }
+.br-star--on { scale: 1.12 1.12; rotate: 0deg; }
+.br-star--on .br-star__a, .br-star--on .br-star__b { background-color: #FFD34D; }
+
+.br-complete__rows { margin-top: 4px; }
+.br-statrow { flex-direction: row; justify-content: space-between; align-items: center; height: 46px;
+    border-bottom-width: 1px; border-color: rgba(255, 255, 255, 0.08); }
+.br-statrow__label { font-size: 20px; color: #B9D4E0; }
+.br-statrow__value { font-size: 28px; color: #FFFFFF; -unity-text-align: middle-right; max-width: 460px; white-space: normal; }
+
+.br-complete__hint { margin-top: 14px; padding: 8px 14px; border-radius: 6px; font-size: 18px; color: #FFD34D;
+    background-color: rgba(255, 211, 77, 0.12); white-space: normal; align-self: flex-start; }
+.br-complete__outro { margin-top: 14px; padding-left: 16px; border-left-width: 3px; border-color: #7CFFB2;
+    font-size: 20px; color: #E8F2F8; white-space: normal; max-width: 620px; }
+.br-complete__stamp { position: absolute; top: 28px; right: 36px; padding: 6px 18px; border-width: 4px; border-radius: 8px;
+    border-color: #7CFFB2; background-color: rgba(10, 22, 32, 0.9); color: #7CFFB2; font-size: 30px; letter-spacing: 1px;
+    rotate: -8deg; scale: 2.2 2.2; opacity: 0;
+    transition-property: scale, opacity; transition-duration: 0.18s; transition-timing-function: ease-in; }
+.br-complete__stamp.br-stamp--on { scale: 1 1; opacity: 0.95; }
+.br-complete__buttons { flex-direction: row; justify-content: flex-end; align-items: center; margin-top: 22px; width: 100%; }
+
+.br-fade { opacity: 0; translate: 0 14px; }
+.br-complete .br-fade { transition-property: opacity, translate; transition-duration: 0.26s; transition-timing-function: ease-out-back; }
+
+.br-complete__buttons .br-button.unity-button { height: 56px; margin: 0 0 0 16px; padding: 0 24px; -unity-text-align: middle-center; }
+.br-button--primary.unity-button { min-width: 220px; background-color: #40F2FF; color: #06141C; font-size: 24px; border-width: 0; }
+.br-button--secondary.unity-button { background-color: rgba(0, 0, 0, 0); border-width: 2px; border-color: rgba(64, 242, 255, 0.6); color: #DFF7FF; }
+.br-button--tertiary.unity-button { background-color: rgba(0, 0, 0, 0); border-width: 0; color: #B9D4E0; }
+.br-complete__buttons .br-button.unity-button:focus { border-width: 3px; border-color: #FFFFFF; }
+.br-complete__buttons .br-button.unity-button:hover { scale: 1.04 1.04; }

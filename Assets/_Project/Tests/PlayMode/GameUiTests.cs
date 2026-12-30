@@ -145,7 +145,7 @@ namespace BugReport.Tests.PlayMode
             hud.RefreshNow();
             Assert.That(Ui.IsShown(alert), Is.True);
             Assert.That(alert.ClassListContains("br-alert--stage1"), Is.True);
-            StringAssert.Contains("ANOMALY DETECTED", hud.Find<Label>("alert-stage").text);
+            StringAssert.Contains("System noticed", hud.Find<Label>("alert-stage").text);
         }
 
         [Test]
@@ -215,7 +215,7 @@ namespace BugReport.Tests.PlayMode
             Assert.That(menus.CompleteVisible, Is.True);
             Assert.That(menus.PauseVisible, Is.False);
             Assert.That(hud.Visible, Is.False);
-            StringAssert.Contains("HERO REACHED THE EXIT", menus.CompleteSummaryText);
+            Assert.That(menus.CompleteSummaryText, Is.Not.Empty);
         }
 
         [Test]

@@ -35,8 +35,11 @@ namespace BugReport.EditorTools.Setup
         private static readonly string[] HiddenKnightParts =
             { "1H_Sword_Offhand", "2H_Sword", "Rectangle_Shield", "Round_Shield", "Spike_Shield" };
 
-        public static bool HeroAvailable => File.Exists(KnightPath) && File.Exists(KnightTexturePath);
-        public static bool DungeonAvailable => File.Exists(DungeonTexturePath) && Directory.Exists(DungeonFolder);
+        /// <summary>A real file, not a Git LFS pointer (pointers are ~130 bytes and import as nothing).</summary>
+        internal static bool IsRealFile(string path) => File.Exists(path) && new FileInfo(path).Length > 1024;
+
+        public static bool HeroAvailable => IsRealFile(KnightPath) && IsRealFile(KnightTexturePath);
+        public static bool DungeonAvailable => IsRealFile(DungeonTexturePath) && Directory.Exists(DungeonFolder);
         public static string DungeonModel(string name) => DungeonFolder + "/" + name + ".fbx";
 
         // ---------------------------------------------------------------- materials
@@ -209,6 +212,55 @@ namespace BugReport.EditorTools.Setup
             return root;
         }
 
+        // ---------------------------------------------------------------- measured placement (architecture)
+
+        /// <summary>Size of the dungeon model at scale 1, unrotated (measured from its renderers; zero if unavailable).</summary>
+        internal static Vector3 MeasureDungeonModel(string modelName)
+        {
+            if (!DungeonAvailable) return Vector3.zero;
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(DungeonModel(modelName));
+            if (source == null) return Vector3.zero;
+            var temp = (GameObject)PrefabUtility.InstantiatePrefab(source);
+            try
+            {
+                var size = WorldBounds(temp).size;
+                return size;
+            }
+            finally
+            {
+                Object.DestroyImmediate(temp);
+            }
+        }
+
+        /// <summary>
+        /// Places a dungeon-kit model so that its visible bounds are centred on <paramref name="center"/> in x/z and rest on
+        /// <paramref name="baseY"/>, after rotating by <paramref name="yaw"/> and scaling by <paramref name="scale"/> (per axis, in the
+        /// model's own axes). Placement uses measured bounds, never the pivot, so it is correct whatever the pack's pivot convention is.
+        /// Renderers only: no colliders. Returns null if the model is unavailable or empty.
+        /// </summary>
+        internal static GameObject PlaceDungeonModel(string modelName, Transform parent, Vector3 center, float baseY, float yaw, Vector3 scale, Material material)
+        {
+            if (!DungeonAvailable || material == null) return null;
+            var source = AssetDatabase.LoadAssetAtPath<GameObject>(DungeonModel(modelName));
+            if (source == null) return null;
+            var root = new GameObject("Kit_" + modelName) { isStatic = true };
+            root.transform.SetParent(parent, false);
+            var model = (GameObject)PrefabUtility.InstantiatePrefab(source, root.transform);
+            PrefabUtility.UnpackPrefabInstance(model, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+            Prepare(model, material, 0);
+            if (model.GetComponentsInChildren<Renderer>(false).Length == 0)
+            {
+                Object.DestroyImmediate(root);
+                return null;
+            }
+            model.transform.localScale = scale;
+            root.transform.rotation = Quaternion.Euler(0f, yaw, 0f);
+            var bounds = WorldBounds(root);
+            root.transform.position += new Vector3(center.x - bounds.center.x, baseY - bounds.min.y, center.z - bounds.center.z);
+            foreach (var t in root.GetComponentsInChildren<Transform>(true)) t.gameObject.isStatic = true;
+            return root;
+        }
+
         // ---------------------------------------------------------------- kits (scenery)
 
         public enum Kit { Nature, Space, Graveyard, Prototype }
@@ -235,7 +287,7 @@ namespace BugReport.EditorTools.Setup
             }
         }
 
-        public static bool KitAvailable(Kit kit) => File.Exists(KitTexture(kit)) && Directory.Exists(KitFolder(kit));
+        public static bool KitAvailable(Kit kit) => IsRealFile(KitTexture(kit)) && Directory.Exists(KitFolder(kit));
 
         /// <summary>
         /// A static, collider-free background model of the given height (hills, trees, cargo, graves …)
@@ -271,7 +323,7 @@ namespace BugReport.EditorTools.Setup
         public const string SkeletonTexturePath = SkeletonFolder + "/skeleton_texture.png";
         public const string GuardControllerPath = "Assets/_Project/Art/Animation/AC_Guard.controller";
         public static string SkeletonModelPath(string name) => SkeletonFolder + "/" + name + ".fbx";
-        public static bool GuardAvailable => File.Exists(SkeletonTexturePath) && File.Exists(SkeletonModelPath("Skeleton_Warrior"));
+        public static bool GuardAvailable => IsRealFile(SkeletonTexturePath) && IsRealFile(SkeletonModelPath("Skeleton_Warrior"));
 
         /// <summary>
         /// A skeleton under <paramref name="guard"/> (feet at its origin), scaled to <paramref name="height"/>, with an
